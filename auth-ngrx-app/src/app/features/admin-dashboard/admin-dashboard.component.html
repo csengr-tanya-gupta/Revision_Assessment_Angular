@@ -1,0 +1,49 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <div class="brand">
+      <span class="brand-icon">🛠️</span>
+      <span>Admin Dashboard</span>
+    </div>
+    <button class="btn btn-logout" (click)="logout()">Logout</button>
+  </header>
+
+  <main class="dashboard-content">
+    @if (user$ | async; as user) {
+      <div class="welcome-card">
+        @if (user.avatar) {
+          <img class="avatar" [src]="user.avatar" [alt]="user.name" />
+        }
+        <div>
+          <h1>Welcome, {{ user.name }} 🛠️</h1>
+          <p class="email">{{ user.email }}</p>
+          <span class="badge badge-admin">Role: {{ user.role }}</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Manage Users</h3>
+          <p>View, edit, and deactivate user accounts across the platform.</p>
+        </div>
+        <div class="card">
+          <h3>Manage Products</h3>
+          <p>Add, update, or remove products from the catalog.</p>
+        </div>
+        <div class="card">
+          <h3>Reports</h3>
+          <p>View sales analytics and platform usage statistics.</p>
+        </div>
+        <div class="card">
+          <h3>Settings</h3>
+          <p>Configure application-wide settings and permissions.</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <strong>Access note:</strong> This page is protected by <code>adminGuard</code> — only
+        users whose profile <code>role</code> is <code>admin</code> can view it. Any other
+        authenticated user will be redirected to <code>/unauthorized</code>.
+      </div>
+    }
+  </main>
+</div>
